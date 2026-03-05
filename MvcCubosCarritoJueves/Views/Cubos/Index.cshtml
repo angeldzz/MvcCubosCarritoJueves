@@ -1,0 +1,93 @@
+﻿@model List<Cubos>
+@{
+    //NECESITAMOS SESSION EN LA VISTA PARA COMPROBAR SUS DATOS
+    List<int> ids = Context.Session.GetObject<List<int>>("IDSCUBOS");
+    List<Cubos> favoritos = this.memoryCache.Get<List<Cubos>>("FAVORITOS");
+}
+<h1>Listado de Cubos</h1>
+<div class="mb-3">
+    <a asp-controller="Cubos" asp-action="Create" class="btn btn-success">Crear Nuevo Cubo</a>
+    <a asp-controller="Cubos" asp-action="VerCubosSession" class="btn btn-outline-primary">
+        Ver Carrito Cubos
+    </a>
+    <a asp-controller="Cubos" asp-action="CubosFavoritos" class="btn btn-outline-dark">
+        Ver Cubos Favoritos
+    </a>
+</div>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var cubo in Model)
+        {
+            <tr>
+                <td>@cubo.IdCubo</td>
+                <td>@cubo.Nombre</td>
+                <td>@cubo.Precio.ToString()</td>
+                <td>
+                    <a asp-controller="Cubos" asp-action="Details" asp-route-id="@cubo.IdCubo" class="btn btn-primary">Details</a>
+                    <a asp-controller="Cubos" asp-action="Edit" asp-route-id="@cubo.IdCubo" class="btn btn-warning">Update</a>
+                    @*Preguntamos si existe el Cubo en session*@    
+                    @if (ids == null)
+                        {
+                            //NO tenemos session
+                        <a 
+                            asp-controller="Cubos" 
+                            asp-action="Index" 
+                            asp-route-idSession="@cubo.IdCubo" 
+                            class="btn btn-success">
+                            Añadir a Session
+                        </a>
+                        }
+                        else
+                        {
+                            //Buscamos si el empleado que estamos recorriendo esta en la lista
+                            if (ids.Contains(cubo.IdCubo))
+                            {
+                                <img src="~/images/OK.webp" style="width:35px;" />
+                            }
+                            else
+                            {
+                            <a asp-controller="Cubos"
+                               asp-action="Index"
+                               asp-route-idSession="@cubo.IdCubo"
+                               class="btn btn-success">
+                                Añadir a Session
+                            </a>
+                            }
+                        }
+                    @if(favoritos == null)
+                    {
+                        <a asp-controller="Cubos" 
+                        asp-action="Index" 
+                        asp-route-idCache="@cubo.IdCubo" 
+                        class="btn btn-outline-dark">
+                        Añadir a Carrito</a>
+                    }
+                    else
+                    {
+                        Cubos cuboFavorito = favoritos.Find(x => x.IdCubo == cubo.IdCubo);
+                        @if (cuboFavorito == null)
+                        {
+                            <a asp-controller="Cubos"
+                               asp-action="CubosFavoritos"
+                               asp-route-ideliminar="@cubo.IdCubo"
+                               class="btn btn-outline-warning">Favorito</a> 
+                        }
+                        else
+                        {
+                            <img src="~/images/OK.webp" style="width:35px;" />
+                        }
+                    }
+                    
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

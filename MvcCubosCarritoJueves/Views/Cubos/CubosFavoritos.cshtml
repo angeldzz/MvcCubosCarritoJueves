@@ -1,0 +1,45 @@
+﻿@{
+    List<Cubos> favoritos = memoryCache.Get<List<Cubos>>("FAVORITOS");
+}
+<h1>Listado de Cubos Favoritos</h1>
+<div class="mb-3">
+    <a asp-controller="Cubos" asp-action="Index" class="btn btn-success mb-3">Volver Index</a>
+</div>
+@if (favoritos == null)
+{
+    <h2 style="color:red">NO hay ningun Cubo en Favoritos</h2>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Marca</th>
+                <th>Modelo</th>
+                <th>Precio</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var cubo in favoritos)
+            {
+                <tr>
+                    <td>@cubo.IdCubo</td>
+                    <td>@cubo.Nombre</td>
+                    <td>@cubo.Marca</td>
+                    <td>@cubo.Modelo</td>
+                    <td>@cubo.Precio.ToString()</td>
+                    <td>
+                        <a asp-controller="Cubos"
+                           asp-action="CubosFavoritos"
+                           asp-route-ideliminar="@cubo.IdCubo">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
