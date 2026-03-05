@@ -106,7 +106,7 @@ namespace MvcCubosCarritoJueves.Controllers
             {
                 Compra compra = new Compra()
                 {
-                    IdCompra = await this.repo.GetLastIdCompra() + 1,
+                    IdCompra = await this.repo.GetLastIdCompraAsync() + 1,
                     IdCubo = cubo.IdCubo,
                     Precio = cubo.Precio,
                     Cantidad = 1,

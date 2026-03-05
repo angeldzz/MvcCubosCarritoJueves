@@ -36,7 +36,7 @@ namespace MvcCubosCarritoJueves.Repositories
             this.context.Cubos.Update(cubo);
             await this.context.SaveChangesAsync();
         }
-        public async Task<int> GetLastIdCompra()
+        public async Task<int> GetLastIdCompraAsync()
         {
             var consulta = from datos in this.context.Compra
                            select datos;
