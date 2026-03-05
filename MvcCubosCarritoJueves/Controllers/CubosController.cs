@@ -4,6 +4,8 @@ using MvcCoreSessionEmpleados.Extensions;
 using MvcCubosCarritoJueves.Models;
 using MvcCubosCarritoJueves.Repositories;
 using MvcNetCoreUtilidades.Helpers;
+using System.Security.Cryptography.X509Certificates;
+using System.Security.Policy;
 using System.Threading.Tasks;
 
 namespace MvcCubosCarritoJueves.Controllers
@@ -93,6 +95,26 @@ namespace MvcCubosCarritoJueves.Controllers
             }
             List<Cubos> cubos = await this.repo.GetCubosSessionAsync(idsCubosList);
             return View(cubos);
+        }
+        [HttpPost]
+        public async Task<IActionResult> VerCubosSession()
+        {
+            List<int> idsCubosList =
+                HttpContext.Session.GetObject<List<int>>("IDSCUBOS");
+            List<Cubos> cubos = await this.repo.GetCubosSessionAsync(idsCubosList);
+            foreach (Cubos cubo in cubos)
+            {
+                Compra compra = new Compra()
+                {
+                    IdCompra = await this.repo.GetLastIdCompra() + 1,
+                    IdCubo = cubo.IdCubo,
+                    Precio = cubo.Precio,
+                    Cantidad = 1,
+                    FechaPedido = DateTime.Now
+                };
+                await this.repo.CreateCompraAsync(compra);
+            }
+            return RedirectToAction("Index");
         }
         public async Task<IActionResult> CubosFavoritos(int? ideliminar)
         {

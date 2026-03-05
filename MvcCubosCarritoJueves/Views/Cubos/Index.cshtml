@@ -42,7 +42,7 @@
                             asp-action="Index" 
                             asp-route-idSession="@cubo.IdCubo" 
                             class="btn btn-success">
-                            Añadir a Session
+                            Añadir a Carrito
                         </a>
                         }
                         else
@@ -58,17 +58,18 @@
                                asp-action="Index"
                                asp-route-idSession="@cubo.IdCubo"
                                class="btn btn-success">
-                                Añadir a Session
+                                Añadir a Carrito
                             </a>
                             }
                         }
                     @if(favoritos == null)
                     {
-                        <a asp-controller="Cubos" 
-                        asp-action="Index" 
-                        asp-route-idCache="@cubo.IdCubo" 
-                        class="btn btn-outline-dark">
-                        Añadir a Carrito</a>
+                        <a asp-controller="Cubos"
+                           asp-action="Index"
+                           asp-route-idCache="@cubo.IdCubo"
+                           class="btn btn-outline-warning">
+                            Añadir a Favoritos
+                        </a>
                     }
                     else
                     {
@@ -76,9 +77,11 @@
                         @if (cuboFavorito == null)
                         {
                             <a asp-controller="Cubos"
-                               asp-action="CubosFavoritos"
-                               asp-route-ideliminar="@cubo.IdCubo"
-                               class="btn btn-outline-warning">Favorito</a> 
+                               asp-action="Index"
+                               asp-route-idCache="@cubo.IdCubo"
+                               class="btn btn-outline-warning">
+                                Añadir a Favoritos
+                            </a>
                         }
                         else
                         {
